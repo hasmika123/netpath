@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — NetPath</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <span class="logo">&#9670; NetPath</span>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="networking.html">Networking Concepts</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="content-page">
+    <h1 class="page-title">About This Project</h1>
+
+    <article class="concept">
+      <h2>Team</h2>
+      <table class="team-table">
+        <thead><tr><th>Name</th><th>Role</th></tr></thead>
+        <tbody>
+          <tr><td>Solo Student</td><td>Full project — site design, deployment, networking analysis, documentation</td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <article class="concept">
+      <h2>Hosting Setup</h2>
+      <p>The site is hosted on <strong>GitHub Pages</strong> at <code>username.github.io/netpath</code>. The repository is public, which is a prerequisite for free GitHub Pages hosting. Deployment is automatic: every push to the <code>main</code> branch triggers a GitHub Actions workflow that publishes the <code>/root</code> directory to the Pages CDN within about 60 seconds.</p>
+    </article>
+
+    <article class="concept">
+      <h2>Challenges &amp; Solutions</h2>
+      <p><strong>Challenge 1 — Propagation delay:</strong> After enabling GitHub Pages for the first time, the subdomain was not immediately resolvable. DNS records can take anywhere from a few minutes to 48 hours to propagate globally. The fix was simply to wait and re-run <code>nslookup</code> until the A records appeared.</p>
+      <p><strong>Challenge 2 — Mixed content:</strong> An early version of the Networking Concepts page linked to an external HTTP image. Browsers block mixed content on HTTPS pages. The solution was to either use an HTTPS resource or self-host the asset in the repository.</p>
+      <p><strong>Challenge 3 — Cache during testing:</strong> After pushing a CSS change, the browser still showed the old styling. A hard refresh (Ctrl+Shift+R) bypassed the cache and loaded the updated stylesheet.</p>
+    </article>
+  </main>
+
+  <footer>
+    <p>CN Project 1 &mdash; Spring 2026 &nbsp;|&nbsp; Roya Hosseini &nbsp;|&nbsp; Solo submission</p>
+  </footer>
+</body>
+</html>

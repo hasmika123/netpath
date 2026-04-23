@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Networking Concepts — NetPath</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <span class="logo">&#9670; NetPath</span>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="networking.html" class="active">Networking Concepts</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="content-page">
+    <h1 class="page-title">Networking Concepts</h1>
+    <p class="page-intro">This page documents the real networking behavior observed during deployment of this site on GitHub Pages.</p>
+
+    <article class="concept">
+      <h2>1. DNS — Domain Name Resolution</h2>
+      <p>When a browser requests <code>username.github.io</code>, the operating system first checks its local DNS cache. On a miss, the query travels to the configured resolver (typically the ISP or a public resolver like 8.8.8.8). The resolver walks the DNS hierarchy — root servers → <code>.io</code> TLD servers → GitHub's authoritative nameservers — until it obtains an <code>A</code> record (IPv4) or <code>AAAA</code> record (IPv6).</p>
+      <p>Evidence is captured with <strong>nslookup</strong> and <strong>dig</strong> in the terminal screenshots on the About page.</p>
+      <div class="concept-table">
+        <table>
+          <thead><tr><th>Record Type</th><th>Purpose</th><th>Example Value</th></tr></thead>
+          <tbody>
+            <tr><td>A</td><td>Maps hostname to IPv4</td><td>185.199.108.153</td></tr>
+            <tr><td>AAAA</td><td>Maps hostname to IPv6</td><td>2606:50c0:8000::153</td></tr>
+            <tr><td>CNAME</td><td>Alias to another hostname</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="concept">
+      <h2>2. IP Addressing — IPv4 &amp; IPv6</h2>
+      <p>GitHub Pages serves content from a global CDN with both IPv4 and IPv6 addresses. IPv4 uses 32-bit addresses written in dotted-decimal notation (e.g., <code>185.199.108.153</code>). IPv6 uses 128-bit addresses in colon-separated hexadecimal groups (e.g., <code>2606:50c0:8000::153</code>), providing a vastly larger address space needed as the internet grows.</p>
+      <p>Dual-stack clients will prefer IPv6 when available; single-stack IPv4 clients fall back to the <code>A</code> record seamlessly.</p>
+    </article>
+
+    <article class="concept">
+      <h2>3. Protocols — HTTP vs HTTPS</h2>
+      <p>HTTP is an application-layer protocol that transfers hypertext over TCP port 80. It is plain-text, meaning any router between client and server can read request and response bodies.</p>
+      <p>HTTPS adds a TLS layer below HTTP (TCP port 443). During the TLS handshake, the server presents a certificate signed by a trusted Certificate Authority (in this case, GitHub's CA). The client and server then negotiate an encryption algorithm and exchange session keys so all subsequent data is encrypted.</p>
+      <p>GitHub Pages automatically provisions and renews a TLS certificate for <code>github.io</code> subdomains, enforcing HTTPS on all traffic. An HTTP request is redirected (301) to HTTPS.</p>
+      <div class="concept-table">
+        <table>
+          <thead><tr><th>Feature</th><th>HTTP</th><th>HTTPS</th></tr></thead>
+          <tbody>
+            <tr><td>Port</td><td>80</td><td>443</td></tr>
+            <tr><td>Encryption</td><td>None</td><td>TLS</td></tr>
+            <tr><td>Certificate</td><td>Not required</td><td>Required (CA-signed)</td></tr>
+            <tr><td>Data integrity</td><td>None</td><td>Guaranteed (HMAC)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="concept">
+      <h2>4. Security Feature — HTTPS Enforcement</h2>
+      <p>GitHub Pages includes built-in HTTPS enforcement. The <strong>Enforce HTTPS</strong> toggle in the repository settings (Pages tab) causes GitHub's CDN to issue a 301 redirect for any plain-HTTP request to the same URL over HTTPS. This is equivalent to an access control rule at the edge that blocks unencrypted traffic, satisfying the project's security requirement without needing a separate firewall or WAF.</p>
+    </article>
+  </main>
+
+  <footer>
+    <p>CN Project 1 &mdash; Spring 2026 &nbsp;|&nbsp; Roya Hosseini &nbsp;|&nbsp; Solo submission</p>
+  </footer>
+</body>
+</html>
